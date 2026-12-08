@@ -163,6 +163,8 @@ module WebSocket
     alias :valid_frame_rsv? :valid_frame_rsv
 
     def process_incoming_message(message)
+      return message if @sessions.empty?
+
       @sessions.reverse.inject(message) do |msg, (ext, session)|
         begin
           session.process_incoming_message(msg)
