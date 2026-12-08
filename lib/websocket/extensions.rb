@@ -145,6 +145,8 @@ module WebSocket
     end
 
     def valid_frame_rsv(frame)
+      return true unless frame.rsv1 || frame.rsv2 || frame.rsv3
+
       allowed_rsv1 = allowed_rsv2 = allowed_rsv3 = false
 
       if MESSAGE_OPCODES.include?(frame.opcode)
