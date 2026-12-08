@@ -145,20 +145,19 @@ module WebSocket
     end
 
     def valid_frame_rsv(frame)
-      allowed = { :rsv1 => false, :rsv2 => false, :rsv3 => false }
+      allowed_rsv1 = allowed_rsv2 = allowed_rsv3 = false
 
       if MESSAGE_OPCODES.include?(frame.opcode)
         @sessions.each do |ext, session|
-          allowed[:rsv1] ||= ext.rsv1
-          allowed[:rsv2] ||= ext.rsv2
-          allowed[:rsv3] ||= ext.rsv3
+          allowed_rsv1 ||= ext.rsv1
+          allowed_rsv2 ||= ext.rsv2
+          allowed_rsv3 ||= ext.rsv3
         end
       end
 
-      (allowed[:rsv1] || !frame.rsv1) &&
-      (allowed[:rsv2] || !frame.rsv2) &&
-      (allowed[:rsv3] || !frame.rsv3)
+      (allowed_rsv1 || !frame.rsv1) && (allowed_rsv2 || !frame.rsv2) && (allowed_rsv3 || !frame.rsv3)
     end
+
     alias :valid_frame_rsv? :valid_frame_rsv
 
     def process_incoming_message(message)
